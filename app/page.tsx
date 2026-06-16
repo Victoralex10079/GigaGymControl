@@ -1,5 +1,6 @@
 "use client";
-import { sql } from '@vercel/postgres';
+export const dynamic = 'force-dynamic';
+
 import { obtenerMetricasDashboard, obtenerUltimosAccesos, registrarAccesoSocio } from './actions';
 import React, { useState, useEffect } from 'react';
 import {
