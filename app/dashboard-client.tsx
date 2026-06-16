@@ -100,7 +100,7 @@ const HISTORIAL_INICIAL: Acceso[] = [
   { id: "ACC-898", socioId: "303", nombre: "Jorge Ramires", membresia: "Estándar", hora: "16:15", permitido: false, motivo: "Socio Inactivo" }
 ];
 
-export default function GigaGymControl() {
+export function DashboardClient() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'checador' | 'sql'>('dashboard');
 
   // Estado para el simulador de checador
