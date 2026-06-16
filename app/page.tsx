@@ -1,5 +1,7 @@
 "use client";
-import React, { useState } from 'react';
+import { sql } from '@vercel/postgres';
+import { obtenerMetricasDashboard, obtenerUltimosAccesos, registrarAccesoSocio } from './actions';
+import React, { useState, useEffect } from 'react';
 import {
   Dumbbell,
   LayoutDashboard,
@@ -19,6 +21,44 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { Client } from 'undici-types';
+
+// Estados para las tarjetas de KPI
+const [metricas, setMetricas] = useState<any>({ sociosActivos: 0, ingresosTotales: 0, accesosHoy: 0 });
+
+// Estado para la tabla de últimos accesos
+const [ultimosAccesos, setUltimosAccesos] = useState<any[]>([]);
+
+// Estado para controlar la respuesta visual del Checador
+const [resultadoChecador, setResultadoChecador] = useState<any>({ exito: null, mensaje: "" });
+
+// Función que manda llamar los Server Actions de SQL
+const cargarDatosBaseDatos = async () => {
+  const dataMetricas = await obtenerMetricasDashboard();
+  const dataAccesos = await obtenerUltimosAccesos();
+
+  setMetricas(dataMetricas);
+  setUltimosAccesos(dataAccesos);
+};
+
+// Se ejecuta una sola vez al cargar la página
+useEffect(() => {
+  cargarDatosBaseDatos();
+}, []);
+
+const handleChecadorSubmit = async (idSocioIntroducido: number) => {
+  // 1. Ejecuta el Server Action que contiene el INSERT INTO accesos
+  const respuesta = await registrarAccesoSocio(idSocioIntroducido);
+
+  // 2. Pintamos la respuesta en la tarjeta del lado derecho (Verde o Rojo)
+  setResultadoChecador({
+    exito: respuesta.exito,
+    mensaje: respuesta.mensaje
+  });
+
+  // Volvemos a sincronizar las métricas y la tabla 
+  // para que el nuevo acceso aparezca reflejado inmediatamente en el dashboard
+  await cargarDatosBaseDatos();
+};
 
 // ==========================================
 // TIPOS Y ESTRUCTURAS DE DATOS MOCK
