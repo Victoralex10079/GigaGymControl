@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from 'react';
 import {
   Dumbbell,
@@ -17,6 +18,7 @@ import {
   Calendar,
   AlertTriangle
 } from 'lucide-react';
+import { Client } from 'undici-types';
 
 // ==========================================
 // TIPOS Y ESTRUCTURAS DE DATOS MOCK
@@ -205,8 +207,8 @@ export default function GigaGymControl() {
             <button
               onClick={() => setActiveTab('dashboard')}
               className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'dashboard'
-                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
-                  : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
+                ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
+                : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
                 }`}
             >
               <LayoutDashboard className="h-5 w-5" />
@@ -216,8 +218,8 @@ export default function GigaGymControl() {
             <button
               onClick={() => setActiveTab('checador')}
               className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'checador'
-                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
-                  : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
+                ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
+                : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
                 }`}
             >
               <Fingerprint className="h-5 w-5" />
@@ -227,8 +229,8 @@ export default function GigaGymControl() {
             <button
               onClick={() => setActiveTab('sql')}
               className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'sql'
-                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
-                  : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
+                ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
+                : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
                 }`}
             >
               <Terminal className="h-5 w-5" />
