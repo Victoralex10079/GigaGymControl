@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  Dumbbell, 
-  LayoutDashboard, 
-  Fingerprint, 
-  Terminal, 
-  Users, 
-  DollarSign, 
-  Clock, 
-  CheckCircle2, 
-  XCircle, 
-  Play, 
+import {
+  Dumbbell,
+  LayoutDashboard,
+  Fingerprint,
+  Terminal,
+  Users,
+  DollarSign,
+  Clock,
+  CheckCircle2,
+  XCircle,
+  Play,
   Delete,
   Search,
   ArrowRight,
@@ -59,7 +59,7 @@ const HISTORIAL_INICIAL: Acceso[] = [
 
 export default function GigaGymControl() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'checador' | 'sql'>('dashboard');
-  
+
   // Estado para el simulador de checador
   const [inputID, setInputID] = useState<string>('');
   const [lastCheck, setLastCheck] = useState<{
@@ -71,7 +71,7 @@ export default function GigaGymControl() {
 
   // Lista dinámica de accesos (se actualiza al registrar en el checador)
   const [historialAccesos, setHistorialAccesos] = useState<Acceso[]>(HISTORIAL_INICIAL);
-  
+
   // Estado para la consola SQL
   const [sqlQuery, setSqlQuery] = useState<string>("SELECT * FROM socios WHERE estado = 'Activo';");
   const [isExecutingSql, setIsExecutingSql] = useState<boolean>(false);
@@ -164,7 +164,7 @@ export default function GigaGymControl() {
   const handleExecuteSql = () => {
     setIsExecutingSql(true);
     setSqlResults(null);
-    
+
     // Simular un pequeño retardo de red/procesamiento
     setTimeout(() => {
       setIsExecutingSql(false);
@@ -181,7 +181,7 @@ export default function GigaGymControl() {
 
   return (
     <div className="flex h-screen bg-[#0F0F11] text-gray-100 font-sans overflow-hidden">
-      
+
       {/* ==========================================
           1. SIDEBAR DE NAVEGACIÓN
           ========================================== */}
@@ -204,11 +204,10 @@ export default function GigaGymControl() {
           <nav className="p-4 space-y-2">
             <button
               onClick={() => setActiveTab('dashboard')}
-              className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                activeTab === 'dashboard'
+              className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'dashboard'
                   ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
                   : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
-              }`}
+                }`}
             >
               <LayoutDashboard className="h-5 w-5" />
               <span>Dashboard de Métricas</span>
@@ -216,11 +215,10 @@ export default function GigaGymControl() {
 
             <button
               onClick={() => setActiveTab('checador')}
-              className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                activeTab === 'checador'
+              className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'checador'
                   ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
                   : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
-              }`}
+                }`}
             >
               <Fingerprint className="h-5 w-5" />
               <span>Simulador de Checador</span>
@@ -228,11 +226,10 @@ export default function GigaGymControl() {
 
             <button
               onClick={() => setActiveTab('sql')}
-              className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                activeTab === 'sql'
+              className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'sql'
                   ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
                   : 'text-gray-400 hover:text-white hover:bg-[#1E1E24]'
-              }`}
+                }`}
             >
               <Terminal className="h-5 w-5" />
               <span>Consola SQL Viva</span>
@@ -255,7 +252,7 @@ export default function GigaGymControl() {
           CONTENEDOR DE VISTA PRINCIPAL
           ========================================== */}
       <main className="flex-1 flex flex-col min-w-0 bg-[#0F0F11] overflow-y-auto">
-        
+
         {/* Header Superior Fijo de la Ventana */}
         <header className="h-20 bg-[#16161A]/80 backdrop-blur-md border-b border-[#26262B] px-8 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center space-x-3">
@@ -279,16 +276,16 @@ export default function GigaGymControl() {
 
         {/* Contenido Dinámico de la Pestaña Activa */}
         <div className="p-8 flex-1">
-          
+
           {/* ==========================================
               VISTA 1: DASHBOARD DE MÉTRICAS
               ========================================== */}
           {activeTab === 'dashboard' && (
             <div className="space-y-8 animate-fadeIn">
-              
+
               {/* Tarjetas KPI */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
+
                 {/* KPI: Socios Activos */}
                 <div className="bg-[#16161A] border border-[#26262B] rounded-2xl p-6 relative overflow-hidden group hover:border-red-500/30 transition-all duration-300">
                   <div className="absolute top-0 right-0 p-6 opacity-5 text-white group-hover:scale-110 transition-transform duration-300">
@@ -353,14 +350,14 @@ export default function GigaGymControl() {
 
               {/* Sección de Gráficos y Tablas Recientes */}
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                
+
                 {/* Afluencia por Hora (Gráfico de Barras Vertical) */}
                 <div className="lg:col-span-2 bg-[#16161A] border border-[#26262B] rounded-2xl p-6 flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1">Afluencia por Hora</h3>
                     <p className="text-xs text-gray-400 mb-6">Promedio de registros de acceso durante el día</p>
                   </div>
-                  
+
                   {/* Simulador de gráfico de barras */}
                   <div className="h-64 flex items-end justify-between px-2 pt-4 relative">
                     {/* Gridlines */}
@@ -388,8 +385,8 @@ export default function GigaGymControl() {
                           {item.valor} accesos
                         </div>
                         {/* Barra */}
-                        <div 
-                          style={{ height: `${item.pct}%` }} 
+                        <div
+                          style={{ height: `${item.pct}%` }}
                           className="w-8 bg-gradient-to-t from-red-600 to-red-500 hover:to-red-400 rounded-t-md transition-all duration-500 cursor-pointer shadow-[0_0_15px_rgba(239,68,68,0.1)] group-hover:shadow-[0_0_20px_rgba(239,68,68,0.3)]"
                         ></div>
                         {/* Etiqueta */}
@@ -407,8 +404,8 @@ export default function GigaGymControl() {
                         <h3 className="text-base font-bold text-white mb-1">Últimos Accesos Registrados</h3>
                         <p className="text-xs text-gray-400">Monitoreo en tiempo real de entradas</p>
                       </div>
-                      
-                      <button 
+
+                      <button
                         onClick={() => setActiveTab('checador')}
                         className="text-xs font-semibold text-red-500 hover:text-red-400 flex items-center space-x-1 transition-colors group"
                       >
@@ -476,10 +473,10 @@ export default function GigaGymControl() {
               ========================================== */}
           {activeTab === 'checador' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto animate-fadeIn">
-              
+
               {/* LADO IZQUIERDO: FORMULARIO Y TECLADO NUMÉRICO */}
               <div className="lg:col-span-7 bg-[#16161A] border border-[#26262B] rounded-3xl p-8 flex flex-col items-center">
-                
+
                 <div className="w-full text-center mb-6">
                   <h3 className="text-lg font-bold text-white">Ingreso de Credenciales</h3>
                   <p className="text-xs text-gray-400">Digite su ID de socio para validar el acceso al recinto</p>
@@ -495,7 +492,7 @@ export default function GigaGymControl() {
                     className="w-full bg-[#0F0F11] border-2 border-[#26262B] focus:border-red-600 outline-none text-center font-mono text-3xl font-extrabold py-5 rounded-2xl tracking-widest text-white placeholder-gray-700 transition-colors shadow-inner"
                   />
                   {inputID && (
-                    <button 
+                    <button
                       onClick={handleClear}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-gray-500 hover:text-red-500 bg-[#1E1E24] border border-[#2E2E35] px-2.5 py-1 rounded"
                     >
@@ -548,25 +545,25 @@ export default function GigaGymControl() {
                 <div className="mt-8 pt-6 border-t border-[#26262B] w-full text-center">
                   <span className="text-[10px] text-gray-500 font-mono uppercase block mb-3">IDs de Prueba (Haz clic para cargar)</span>
                   <div className="flex flex-wrap gap-2.5 justify-center">
-                    <button 
+                    <button
                       onClick={() => { setInputID("101"); handleCheckAccess("101"); }}
                       className="text-xs bg-[#1E1E24] hover:bg-[#2E2E35] border border-green-500/20 text-green-400 font-mono py-1.5 px-3 rounded-lg transition-colors"
                     >
                       101 (Activo)
                     </button>
-                    <button 
+                    <button
                       onClick={() => { setInputID("202"); handleCheckAccess("202"); }}
                       className="text-xs bg-[#1E1E24] hover:bg-[#2E2E35] border border-yellow-500/20 text-yellow-400 font-mono py-1.5 px-3 rounded-lg transition-colors"
                     >
                       202 (Vencido)
                     </button>
-                    <button 
+                    <button
                       onClick={() => { setInputID("303"); handleCheckAccess("303"); }}
                       className="text-xs bg-[#1E1E24] hover:bg-[#2E2E35] border border-red-500/20 text-red-400 font-mono py-1.5 px-3 rounded-lg transition-colors"
                     >
                       303 (Inactivo)
                     </button>
-                    <button 
+                    <button
                       onClick={() => { setInputID("999"); handleCheckAccess("999"); }}
                       className="text-xs bg-[#1E1E24] hover:bg-[#2E2E35] border border-gray-500/20 text-gray-400 font-mono py-1.5 px-3 rounded-lg transition-colors"
                     >
@@ -580,7 +577,7 @@ export default function GigaGymControl() {
               {/* LADO DERECHO: RESPUESTA DE ESTADO DE ACCESO */}
               <div className="lg:col-span-5 flex flex-col">
                 <div className="bg-[#16161A] border border-[#26262B] rounded-3xl p-8 flex-1 flex flex-col justify-center items-center text-center min-h-[400px] relative overflow-hidden">
-                  
+
                   {/* Estado Neutral: Esperando ID */}
                   {lastCheck.status === 'idle' && (
                     <div className="space-y-4 animate-fadeIn">
@@ -604,7 +601,7 @@ export default function GigaGymControl() {
                       <div className="bg-green-500/10 p-5 rounded-full border border-green-500/20 text-green-400 mx-auto w-max shadow-[0_0_30px_rgba(34,197,94,0.08)]">
                         <CheckCircle2 className="h-16 w-16" />
                       </div>
-                      
+
                       <div className="space-y-2">
                         <span className="text-xs uppercase tracking-widest font-mono text-green-500 font-extrabold bg-green-500/10 px-3 py-1 rounded-md border border-green-500/20">
                           Acceso Autorizado
@@ -646,7 +643,7 @@ export default function GigaGymControl() {
                       <div className="bg-red-500/10 p-5 rounded-full border border-red-500/20 text-red-500 mx-auto w-max shadow-[0_0_30px_rgba(239,68,68,0.08)]">
                         <XCircle className="h-16 w-16" />
                       </div>
-                      
+
                       <div className="space-y-2">
                         <span className="text-xs uppercase tracking-widest font-mono text-red-500 font-extrabold bg-red-500/10 px-3 py-1 rounded-md border border-red-500/20">
                           Acceso Denegado
@@ -687,10 +684,10 @@ export default function GigaGymControl() {
               ========================================== */}
           {activeTab === 'sql' && (
             <div className="space-y-6 max-w-5xl mx-auto animate-fadeIn">
-              
+
               {/* Contenedor Principal Consola */}
               <div className="bg-[#16161A] border border-[#26262B] rounded-2xl overflow-hidden shadow-2xl">
-                
+
                 {/* Header de la consola (Estilo IDE) */}
                 <div className="bg-[#121215] border-b border-[#26262B] px-5 py-3.5 flex items-center justify-between">
                   <div className="flex items-center space-x-2.5">
@@ -720,7 +717,7 @@ export default function GigaGymControl() {
                     <div>2</div>
                     <div>3</div>
                   </div>
-                  
+
                   {/* Textarea del Editor */}
                   <textarea
                     value={sqlQuery}
@@ -815,9 +812,8 @@ export default function GigaGymControl() {
                                 </span>
                               </td>
                               <td className="py-3 px-4">
-                                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                                  row.estado === 'Activo' ? 'text-green-400 bg-green-500/10 border border-green-500/20' : 'text-red-400 bg-red-500/10 border border-red-500/20'
-                                }`}>
+                                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${row.estado === 'Activo' ? 'text-green-400 bg-green-500/10 border border-green-500/20' : 'text-red-400 bg-red-500/10 border border-red-500/20'
+                                  }`}>
                                   {row.estado}
                                 </span>
                               </td>
@@ -837,7 +833,7 @@ export default function GigaGymControl() {
           )}
 
         </div>
-        
+
       </main>
 
       {/* ==========================================
