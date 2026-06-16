@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GigaGym Control
 
-## Getting Started
+GigaGym Control es una aplicación web premium de gestión y monitoreo para gimnasios, diseñada con una estética moderna en modo oscuro, desarrollada sobre **Next.js 14+ (App Router)** utilizando **TypeScript**, **Tailwind CSS v4** y **Server Actions de PostgreSQL**.
 
-First, run the development server:
+## Características Principales
+
+*   **Tablero Principal (Dashboard)**: Métricas KPI calculadas en tiempo real mediante agregaciones de SQL en PostgreSQL (Socios Activos, Ingresos Totales, y Accesos de Hoy), junto con una tabla detallada de accesos recientes mediante una consulta relacional de triple `JOIN`.
+*   **Simulador de Checador Biométrico**: Interfaz inspirada en terminales de acceso físicas donde se simula el escaneo de IDs de socios para autorizar o denegar su entrada dependiendo de la vigencia de su membresía.
+*   **Consola SQL Interactiva**: Editor de código integrado al estilo de un IDE de desarrollo (con pestañas y controles al estilo macOS) que permite ejecutar sentencias SQL personalizadas directamente en la base de datos cloud y visualizar los resultados en una tabla interactiva hacker-style.
+
+## Tecnologías Utilizadas
+
+*   **Next.js 16** (App Router y Server Actions)
+*   **React 19**
+*   **Tailwind CSS v4** (con animaciones personalizadas en `globals.css`)
+*   **Lucide React** (para los íconos de la interfaz)
+*   **PostgreSQL** (a través de `@vercel/postgres`)
+*   **TypeScript**
+
+## Configuración y Desarrollo
+
+### Requisitos Previos
+
+Asegúrate de configurar las variables de entorno de base de datos en tu archivo `.env.local` antes de iniciar el proyecto.
+
+### Iniciar el Servidor de Desarrollo
+
+Para ejecutar el entorno local de desarrollo:
 
 ```bash
 npm run dev
-# or
+# o bien
 yarn dev
-# or
+# o bien
 pnpm dev
-# or
+# o bien
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver la aplicación.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Construir para Producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Para compilar la aplicación optimizada para producción:
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+```
